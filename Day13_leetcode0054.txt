@@ -1,0 +1,24 @@
+class Solution {
+    public List<Integer> spiralOrder(int[][] matrix) {
+        List<Integer>ans =new ArrayList<>();
+        int m=matrix.length;
+        int n=matrix[0].length;
+        for(int r=0;r<(Math.min(m,n)+1)/2;r++)
+        {
+            for(int c=r;c<n-r;c++)
+            ans.add(matrix[r][c]);
+            for(int c=r+1;c<m-r;c++)
+            ans.add(matrix[c][n-r-1]);
+            if(m-r-1!=r)
+            {
+                for(int c=n-r-2;c>=r;c--)
+                ans.add(matrix[m-r-1][c]);
+            }
+            if(n-r-1!=r){
+                for(int c=m-r-2;c>r;c--)
+                ans.add(matrix[c][r]);
+            }
+        }
+        return ans;
+    }
+}

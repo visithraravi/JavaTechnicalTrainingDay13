@@ -1,0 +1,26 @@
+interface Test
+{
+    void meth();
+    default void meth1()
+    {
+        System.out.println("from default method");
+    }
+}
+class Emp implements Test
+{
+    public void meth()
+    {
+        System.out.println("from interface method");
+    }
+}
+class Main 
+{
+    public static void main(String [] args)
+    {
+        Test t;
+        Emp e=new Emp();
+        t=e;
+        t.meth();
+        t.meth1();
+    }
+}

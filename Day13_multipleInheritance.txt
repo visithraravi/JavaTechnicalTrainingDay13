@@ -1,0 +1,54 @@
+interface Addition
+{
+int sum(int a,int b);
+}
+interface Subtraction
+{
+int sub(int a,int b);
+}
+class Emp implements Addition, Subtraction
+{
+public int sum(int a,int b)
+{
+return a+b;
+}
+public int sub(int a,int b)
+{
+return a-b;
+}
+}
+class Manager implements Addition, Subtraction
+{
+public int sum(int a,int b)
+{
+return a+b+500;
+}
+public int sub(int a,int b)
+{
+return a-b-200;
+}
+}
+
+class Main
+{
+public static void main(String  args[])
+{
+    Addition a;
+    Subtraction s;
+ Emp e=new Emp();
+ Manager m=new Manager();
+      a=e;
+      s=e;
+      System.out.println(e.sum(10,20));
+      System.out.println(e.sub(10,30));
+
+      a=m;
+      s=m;
+      System.out.println(m.sum(10,20));
+      System.out.println(m.sub(80,50));
+
+
+
+
+}
+}

@@ -1,0 +1,13 @@
+@FunctionalInterface
+interface print
+{
+public int meth(int a);
+}
+class Main
+{
+public static void main(String args[])
+{
+print p=(num) -> num+10; // Lambda expressions
+System.out.println("Ans: " + p.meth(10));
+}
+}

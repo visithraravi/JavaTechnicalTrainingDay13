@@ -1,0 +1,53 @@
+import java.util.HashMap;
+import java.util.Map;
+
+class Solution {
+    public int maxPoints(int[][] points) {
+        int n = points.length;
+        if (n <= 2) {
+            return n;
+        }
+
+        int maxPointsOnLine = 1;
+
+        for (int i = 0; i < n; i++) {
+            Map<Long, Integer> slopeCounts = new HashMap<>();
+            int localMax = 0;
+
+            for (int j = i + 1; j < n; j++) {
+                int dx = points[j][0] - points[i][0];
+                int dy = points[j][1] - points[i][1];
+
+                int g = gcd(dx, dy);
+                dx /= g;
+                dy /= g;
+
+                // Normalize sign so opposite directions share the same key.
+                if (dx < 0 || (dx == 0 && dy < 0)) {
+                    dx = -dx;
+                    dy = -dy;
+                }
+
+                // Pack two 32-bit ints into one 64-bit key.
+                long key = (((long) dx) << 32) ^ (dy & 0xffffffffL);
+                int count = slopeCounts.getOrDefault(key, 0) + 1;
+                slopeCounts.put(key, count);
+                localMax = Math.max(localMax, count);
+            }
+
+            // +1 includes the anchor point i itself.
+            maxPointsOnLine = Math.max(maxPointsOnLine, localMax + 1);
+        }
+
+        return maxPointsOnLine;
+    }
+
+    private int gcd(int a, int b) {
+        while (b != 0) {
+            int temp = a % b;
+            a = b;
+            b = temp;
+        }
+        return Math.abs(a);
+    }
+}

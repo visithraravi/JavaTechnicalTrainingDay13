@@ -1,0 +1,14 @@
+class Solution {
+    public int evalRPN(String[] tokens) {
+        Deque<Integer> s = new ArrayDeque<>();
+        for (String t : tokens) {
+            if ("+-*/".contains(t)) {
+                int b = s.pop(), a = s.pop();
+                s.push(t.equals("+") ? a + b : t.equals("-") ? a - b : t.equals("*") ? a * b : a / b);
+            } else {
+                s.push(Integer.parseInt(t));
+            }
+        }
+        return s.pop();
+    }
+}
